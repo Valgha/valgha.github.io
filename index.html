@@ -567,9 +567,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
         </div>
         <div>
           <div class="exp-role">AI/ML Developer</div>
-          <div class="exp-detail">Engineered computer-vision search and ranking systems, improving performance by 12% through feature engineering and similarity scoring. Built NLP intent-classification and query-understanding models, and used LLMs to score customer-service transcripts across empathy, clarity, and response quality. Architected CV modules for blur/face detection and image-quality assessment with CNNs and OpenCV. Strengthened peer review practices, cutting production defects by 30%.</div>
+          <div class="exp-detail">Engineered computer-vision search and ranking systems, improving performance by 12% through feature engineering and similarity scoring. Built CUDA-accelerated NLP intent-classification and query-understanding models reaching 88%+ intent accuracy, and an LLM pipeline scoring 1,500+ customer-service transcripts a day for empathy, clarity, and response quality. Architected CV modules for blur/face detection and image-quality assessment with CNNs and OpenCV. Strengthened peer review practices, cutting production defects by 30%.</div>
           <div class="exp-tags">
-            <span class="exp-tag">Computer Vision</span><span class="exp-tag">NLP</span><span class="exp-tag">OpenCV</span><span class="exp-tag">LLMs</span>
+            <span class="exp-tag">PyTorch · CUDA</span><span class="exp-tag">NLP</span><span class="exp-tag">Computer Vision</span><span class="exp-tag">LLMs</span>
           </div>
         </div>
       </div>
@@ -594,10 +594,40 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
     <div class="work-pin">
       <div class="proj-track" id="projTrack">
 
-        <a class="proj-item" href="https://github.com/Valgha/Financial-Document-Reader" target="_blank" rel="noopener">
+        <a class="proj-item" href="https://github.com/Valgha/llm-gateway" target="_blank" rel="noopener">
           <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent),transparent 70%)"></div></div>
           <div class="proj-body">
             <div class="proj-top"><span class="proj-num">01</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+            <div class="proj-name">LLM Gateway</div>
+            <div class="proj-desc">OpenAI-compatible gateway with a two-tier semantic cache, multi-provider fallback with circuit breakers, and Redis token-bucket rate limiting. Benchmarked for precision: 82% of requests served from cache with zero wrong answers, p50 latency 655 → 67 ms.</div>
+            <div class="proj-stack">Python · FastAPI · Redis · Prometheus</div>
+          </div>
+        </a>
+
+        <a class="proj-item" href="https://github.com/Valgha/ragbench" target="_blank" rel="noopener">
+          <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent2),transparent 70%)"></div></div>
+          <div class="proj-body">
+            <div class="proj-top"><span class="proj-num">02</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+            <div class="proj-name">RAGBench</div>
+            <div class="proj-desc">Hybrid retrieval (BM25 + dense + reciprocal rank fusion + cross-encoder rerank) with machine-checked citations, evaluated on the BEIR SciFact benchmark. From-scratch BM25 reproduces the published baseline (0.683 vs 0.665 nDCG@10); CI fails if retrieval quality regresses.</div>
+            <div class="proj-stack">Python · ONNX · BEIR · RAG</div>
+          </div>
+        </a>
+
+        <a class="proj-item" href="https://github.com/Valgha/voiceforge" target="_blank" rel="noopener">
+          <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent3),transparent 70%)"></div></div>
+          <div class="proj-body">
+            <div class="proj-top"><span class="proj-num">03</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+            <div class="proj-name">VoiceForge</div>
+            <div class="proj-desc">Real-time voice agent over WebSockets: streaming VAD, speech-to-text, a LangGraph tool-calling agent and sentence-streamed TTS. 25% faster time-to-first-audio than a sequential pipeline; barge-in stops playback in under 5 ms.</div>
+            <div class="proj-stack">LangGraph · WebSockets · STT/TTS</div>
+          </div>
+        </a>
+
+        <a class="proj-item" href="https://github.com/Valgha/Financial-Document-Reader" target="_blank" rel="noopener">
+          <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent),transparent 70%)"></div></div>
+          <div class="proj-body">
+            <div class="proj-top"><span class="proj-num">04</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
             <div class="proj-name">Financial Document Intelligence Platform</div>
             <div class="proj-desc">Turns scanned PDFs and financial reports into structured entities — security identifiers, contract values, maturity dates — using OCR, BERT-based NER, and Sentence Transformers, with a FAISS + RAG retrieval layer for natural-language queries over the documents.</div>
             <div class="proj-stack">Python · BERT · FAISS · RAG</div>
@@ -607,40 +637,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
         <a class="proj-item" href="https://github.com/Valgha/Image-Caption-Generation-for-specially-abled-people" target="_blank" rel="noopener">
           <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent2),transparent 70%)"></div></div>
           <div class="proj-body">
-            <div class="proj-top"><span class="proj-num">02</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+            <div class="proj-top"><span class="proj-num">05</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
             <div class="proj-name">AI Image Captioning Platform</div>
             <div class="proj-desc">Automated vision-to-language system using a CNN-LSTM encoder-decoder to generate natural-language captions from visual content, built for differently abled users. Iterative model refinement lifted engagement 35% within six months.</div>
             <div class="proj-stack">CNN · LSTM · TensorFlow</div>
-          </div>
-        </a>
-
-        <a class="proj-item" href="https://github.com/Valgha/Stock-market-prediction-" target="_blank" rel="noopener">
-          <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent3),transparent 70%)"></div></div>
-          <div class="proj-body">
-            <div class="proj-top"><span class="proj-num">03</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
-            <div class="proj-name">Stock Market Prediction</div>
-            <div class="proj-desc">Predicts stock trends using ML and time-series forecasting based on historical movement patterns.</div>
-            <div class="proj-stack">Pandas · Scikit-learn · ML</div>
-          </div>
-        </a>
-
-        <a class="proj-item" href="https://github.com/Valgha/Farmer-Assistent-Management-in-Web" target="_blank" rel="noopener">
-          <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent),transparent 70%)"></div></div>
-          <div class="proj-body">
-            <div class="proj-top"><span class="proj-num">04</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
-            <div class="proj-name">Farmer Assistant Web</div>
-            <div class="proj-desc">Connects farmers and suppliers to improve supply-chain transparency and direct profits for agricultural communities.</div>
-            <div class="proj-stack">PHP · MySQL · JavaScript</div>
-          </div>
-        </a>
-
-        <a class="proj-item" href="https://github.com/Valgha/Car-Rental-System" target="_blank" rel="noopener">
-          <div class="proj-cover"><div class="g" style="background:radial-gradient(circle,var(--accent2),transparent 70%)"></div></div>
-          <div class="proj-body">
-            <div class="proj-top"><span class="proj-num">05</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
-            <div class="proj-name">Car Rental System</div>
-            <div class="proj-desc">Full-stack vehicle rental management platform with hourly billing, booking flows, and user management.</div>
-            <div class="proj-stack">PHP · MySQL · CSS</div>
           </div>
         </a>
 
@@ -649,7 +649,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
           <div class="proj-body">
             <div class="proj-top"><span class="proj-num">→</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
             <div class="proj-name">View all on GitHub</div>
-            <div class="proj-desc">14 public repositories covering AI/ML, web development, and data engineering.</div>
+            <div class="proj-desc">More projects in AI/ML, agents, workflow automation and web development, including MCPxconnect and jobflow.</div>
             <div class="proj-stack">github.com/Valgha</div>
           </div>
         </a>
@@ -674,7 +674,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label">NLP & Retrieval</div>
-        <span class="skill-pill">Intent Classification</span><span class="skill-pill">NER</span><span class="skill-pill">FAISS</span><span class="skill-pill">Sentence Transformers</span><span class="skill-pill">OCR</span><span class="skill-pill">Semantic Search</span>
+        <span class="skill-pill">Intent Classification</span><span class="skill-pill">NER</span><span class="skill-pill">BM25 / Hybrid Search</span><span class="skill-pill">Cross-Encoder Reranking</span><span class="skill-pill">FAISS</span><span class="skill-pill">Sentence Transformers</span><span class="skill-pill">OCR</span><span class="skill-pill">Semantic Search</span>
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label">Computer Vision</div>
@@ -682,7 +682,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label">AI Engineering</div>
-        <span class="skill-pill">Python / FastAPI</span><span class="skill-pill">Node.js / TypeScript</span><span class="skill-pill">Redis</span><span class="skill-pill">Docker</span><span class="skill-pill">Event-Driven Arch.</span>
+        <span class="skill-pill">Python / FastAPI</span><span class="skill-pill">Node.js / TypeScript</span><span class="skill-pill">Redis</span><span class="skill-pill">Docker</span><span class="skill-pill">WebSockets</span><span class="skill-pill">Prometheus / Grafana</span><span class="skill-pill">Event-Driven Arch.</span>
       </div>
       <div class="skill-cat">
         <div class="skill-cat-label">Data & Cloud</div>
@@ -715,7 +715,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
     <div class="contact-links reveal">
       <a href="mailto:vhkhatawate@gmail.com" class="contact-link magnetic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>vhkhatawate@gmail.com</a>
       <a href="tel:+919448799184" class="contact-link magnetic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 94487 99184</a>
-      <a href="https://www.linkedin.com/in/vishal-khatawate-34b445197/" target="_blank" rel="noopener" class="contact-link magnetic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <a href="https://www.linkedin.com/in/vishal-khatawate/" target="_blank" rel="noopener" class="contact-link magnetic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
       <a href="https://github.com/Valgha" target="_blank" rel="noopener" class="contact-link magnetic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub · Valgha</a>
     </div>
     <div class="contact-meta reveal">Languages: English · Hindi · Kannada &nbsp;·&nbsp; Willing to relocate: Yes</div>
