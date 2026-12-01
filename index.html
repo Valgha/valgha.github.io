@@ -609,8 +609,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
           <div class="proj-body">
             <div class="proj-top"><span class="proj-num">02</span><span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
             <div class="proj-name">RAGBench</div>
-            <div class="proj-desc">Hybrid retrieval (BM25 + dense + reciprocal rank fusion + cross-encoder rerank) with machine-checked citations, evaluated on the BEIR SciFact benchmark. From-scratch BM25 reproduces the published baseline (0.683 vs 0.665 nDCG@10); CI fails if retrieval quality regresses.</div>
-            <div class="proj-stack">Python · ONNX · BEIR · RAG</div>
+            <div class="proj-desc">Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on BEIR SciFact. Hybrid reaches 0.733 nDCG@10 (BM25 0.683, dense 0.720) at 21 ms; the benchmark showed an off-the-shelf reranker lowers quality, so it ships off by default. CI fails if retrieval regresses.</div>
+            <div class="proj-stack">Python · ONNX · BEIR · RAG · Live demo on Render</div>
           </div>
         </a>
 
