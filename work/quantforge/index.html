@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantForge: case study · Vishal Khatawate</title>
+<meta name="description" content="A multi-asset portfolio optimisation and risk engine: Ledoit-Wolf covariance, six allocation methods, walk-forward backtests with costs, Monte Carlo CVaR…">
+<meta name="author" content="Vishal Khatawate">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://valgha.github.io/work/quantforge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vishal Khatawate">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="QuantForge: case study · Vishal Khatawate">
+<meta property="og:description" content="A multi-asset portfolio optimisation and risk engine: Ledoit-Wolf covariance, six allocation methods, walk-forward backtests with costs, Monte Carlo CVaR…">
+<meta property="og:url" content="https://valgha.github.io/work/quantforge/">
+<meta property="og:image" content="https://valgha.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vishal Khatawate: AI/ML Engineer and Forward Deployed Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuantForge: case study · Vishal Khatawate">
+<meta name="twitter:description" content="A multi-asset portfolio optimisation and risk engine: Ledoit-Wolf covariance, six allocation methods, walk-forward backtests with costs, Monte Carlo CVaR…">
+<meta name="twitter:image" content="https://valgha.github.io/og-image.png">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="me" href="https://www.linkedin.com/in/vishal-khatawate/">
+<link rel="me" href="https://github.com/Valgha">
+<link rel="stylesheet" href="/assets/site.css?v=04a378d8">
+<script>(function(){try{var t=localStorage.getItem('vk-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://valgha.github.io/work/quantforge/",
+   "url": "https://valgha.github.io/work/quantforge/",
+   "name": "QuantForge: case study",
+   "isPartOf": {
+    "@id": "https://valgha.github.io/#website"
+   },
+   "about": {
+    "@id": "https://valgha.github.io/work/quantforge/#work"
+   },
+   "author": {
+    "@id": "https://valgha.github.io/#person"
+   },
+   "dateModified": "2026-12-10"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://valgha.github.io/work/quantforge/#work",
+   "name": "QuantForge",
+   "description": "A multi-asset portfolio optimisation and risk engine: Ledoit-Wolf covariance, six allocation methods, walk-forward backtests with costs, Monte Carlo CVaR and crisis stress tests. The live dashboard rebuilds itself after every US market close.",
+   "url": "https://valgha.github.io/work/quantforge/",
+   "author": {
+    "@id": "https://valgha.github.io/#person"
+   },
+   "keywords": "Python, numpy, SciPy, GitHub Actions, SVG charts",
+   "codeRepository": "https://github.com/Valgha/quantforge",
+   "programmingLanguage": "Python"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://valgha.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://valgha.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "QuantForge",
+     "item": "https://valgha.github.io/work/quantforge/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://valgha.github.io/#person",
+   "name": "Vishal Khatawate",
+   "url": "https://valgha.github.io/",
+   "jobTitle": "AI/ML Engineer · Forward Deployed Engineer",
+   "sameAs": [
+    "https://www.linkedin.com/in/vishal-khatawate/",
+    "https://github.com/Valgha"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">Vishal Khatawate <span>· AI/ML Engineer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work" class="hide-sm" aria-current=page>Work</a><a href="/#experience" class="hide-sm">Experience</a><a href="/#about" class="hide-sm">About</a>
+      <a class="resume" href="/Vishal_Khatawate_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#work">Work</a> / QuantForge</nav>
+  <header class="cs-head">
+    <p class="eyebrow">Open source</p>
+    <h1>QuantForge</h1>
+    <p class="lede">A multi-asset portfolio optimisation and risk engine: Ledoit-Wolf covariance, six allocation methods, walk-forward backtests with costs, Monte Carlo CVaR and crisis stress tests. The live dashboard rebuilds itself after every US market close.</p>
+    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="https://github.com/Valgha/quantforge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code ↗</a><a class="btn" href="https://valgha.github.io/quantforge/" target="_blank" rel="noopener">Live dashboard ↗</a></div>
+    <dl class="meta"><div><dt>Role</dt><dd>Sole author</dd></div><div><dt>Stack</dt><dd>Python · numpy · SciPy · static site</dd></div><div><dt>Quality</dt><dd>26 tests · mypy strict · CI</dd></div><div><dt>Status</dt><dd>Live dashboard · MIT</dd></div></dl>
+    <p class="source" style="margin-top:12px">Historical simulation only, not investment advice.</p>
+  </header>
+  <figure class="diagram"><svg viewBox="0 0 920 240" role="img" aria-label="QuantForge nightly build pipeline" xmlns="http://www.w3.org/2000/svg"><title>QuantForge nightly build pipeline</title>
+<rect class="d-box" x="10" y="70" width="130" height="62" rx="8"/>
+<text class="d-t" x="75.0" y="97.5" text-anchor="middle">GitHub Actions</text>
+<text class="d-s" x="75.0" y="113.5" text-anchor="middle">weekdays after US close</text>
+<rect class="d-box" x="170" y="70" width="120" height="62" rx="8"/>
+<text class="d-t" x="230.0" y="97.5" text-anchor="middle">Prices</text>
+<text class="d-s" x="230.0" y="113.5" text-anchor="middle">12 ETFs since 2007</text>
+<rect class="d-box" x="320" y="70" width="120" height="62" rx="8"/>
+<text class="d-t" x="380.0" y="97.5" text-anchor="middle">Covariance</text>
+<text class="d-s" x="380.0" y="113.5" text-anchor="middle">Ledoit-Wolf</text>
+<rect class="d-box hl" x="470" y="70" width="120" height="62" rx="8"/>
+<text class="d-t" x="530.0" y="97.5" text-anchor="middle">6 allocators</text>
+<text class="d-s" x="530.0" y="113.5" text-anchor="middle">HRP · ERC · MVO …</text>
+<rect class="d-box" x="620" y="70" width="120" height="62" rx="8"/>
+<text class="d-t" x="680.0" y="97.5" text-anchor="middle">Backtest + risk</text>
+<text class="d-s" x="680.0" y="113.5" text-anchor="middle">walk-forward · CVaR</text>
+<rect class="d-box" x="770" y="70" width="140" height="62" rx="8"/>
+<text class="d-t" x="840.0" y="97.5" text-anchor="middle">Static dashboard</text>
+<text class="d-s" x="840.0" y="113.5" text-anchor="middle">GitHub Pages</text>
+<polyline class="d-l" points="140,101 170,101"/>
+<polygon class="d-arrow" points="170,101 162.0,105.5 162.0,96.5"/>
+<polyline class="d-l" points="290,101 320,101"/>
+<polygon class="d-arrow" points="320,101 312.0,105.5 312.0,96.5"/>
+<polyline class="d-l" points="440,101 470,101"/>
+<polygon class="d-arrow" points="470,101 462.0,105.5 462.0,96.5"/>
+<polyline class="d-l" points="590,101 620,101"/>
+<polygon class="d-arrow" points="620,101 612.0,105.5 612.0,96.5"/>
+<polyline class="d-l" points="740,101 770,101"/>
+<polygon class="d-arrow" points="770,101 762.0,105.5 762.0,96.5"/>
+<rect class="d-store" x="170" y="180" width="120" height="50" rx="8"/>
+<text class="d-t" x="230.0" y="201.5" text-anchor="middle">prices.csv</text>
+<text class="d-s" x="230.0" y="217.5" text-anchor="middle">committed snapshot</text>
+<line class="d-l" x1="170" y1="187" x2="290" y2="187"/>
+<polyline class="d-l dash" points="230,180 230,132"/>
+<polygon class="d-arrow" points="230,132 234.5,140.0 225.5,140.0"/>
+<text class="d-lbl" x="238" y="160" text-anchor="start">fallback</text>
+<rect class="d-box" x="770" y="180" width="140" height="50" rx="8"/>
+<text class="d-t" x="840.0" y="201.5" text-anchor="middle">Portfolio builder</text>
+<text class="d-s" x="840.0" y="217.5" text-anchor="middle">in-browser Monte Carlo</text>
+<polyline class="d-l" points="840,132 840,180"/>
+<polygon class="d-arrow" points="840,180 835.5,172.0 844.5,172.0"/>
+<text class="d-lbl" x="395" y="40" text-anchor="middle">dashboard.json (~220 KB) rebuilt every weekday; no server, no paid infra</text>
+</svg><figcaption>No server: a scheduled GitHub Actions job rebuilds the data and redeploys a static site. If the price download fails, it falls back to the committed snapshot, so the site never breaks.</figcaption></figure>
+  <article class="prose">
+
+<h2>The problem</h2>
+<p>Portfolio-optimisation demos usually show a single in-sample efficient frontier, which flatters every method. I wanted an honest comparison: the same 12 ETFs (equities, rates, credit, real estate, gold and commodities) since 2007, six allocation methods, <strong>walk-forward with no look-ahead</strong>, monthly rebalancing, drifting weights and transaction costs.</p>
+
+<h2>Results</h2>
+<p>Backtest June 2008 to December 2026, net of 5 bps costs. The live dashboard updates these every weekday.</p>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th class=num>CAGR</th><th class=num>Volatility</th><th class=num>Sharpe</th><th class=num>Max drawdown</th><th class=num>Turnover/yr</th></tr></thead><tbody><tr><td>60/40 benchmark (SPY/IEF)</td><td class=num>8.3%</td><td class=num>11.1%</td><td class=num>0.77</td><td class=num>−30.7%</td><td class=num>17%</td></tr><tr><td>Risk parity (ERC)</td><td class=num>5.3%</td><td class=num>7.7%</td><td class=num>0.71</td><td class=num>−20.3%</td><td class=num>31%</td></tr><tr><td>Max Sharpe (MVO, 35% cap)</td><td class=num>6.6%</td><td class=num>9.6%</td><td class=num>0.71</td><td class=num>−20.0%</td><td class=num>234%</td></tr><tr><td>Inverse volatility</td><td class=num>5.8%</td><td class=num>9.3%</td><td class=num>0.66</td><td class=num>−26.9%</td><td class=num>26%</td></tr><tr><td>Minimum variance</td><td class=num>3.7%</td><td class=num>6.0%</td><td class=num>0.64</td><td class=num>−16.8%</td><td class=num>49%</td></tr><tr><td>Hierarchical risk parity</td><td class=num>4.0%</td><td class=num>6.8%</td><td class=num>0.60</td><td class=num>−19.1%</td><td class=num>81%</td></tr><tr><td>Equal weight</td><td class=num>6.8%</td><td class=num>12.4%</td><td class=num>0.59</td><td class=num>−36.7%</td><td class=num>22%</td></tr></tbody></table></div>
+<ul>
+<li><strong>The plain 60/40 had the best Sharpe ratio.</strong> US equities and Treasuries were the best two assets of the period, and no optimiser could have known that in advance. I report it rather than tune the methods to beat it.</li>
+<li><strong>Risk-based methods buy drawdown protection.</strong> Minimum variance, HRP, ERC and Max Sharpe cut the worst drawdown from about −31% to between −17% and −20%.</li>
+<li><strong>Mean-variance is fragile.</strong> Max Sharpe ties risk parity on Sharpe but trades 7.5× as much and has the worst simulated tail, because return estimates are noisy and the optimiser concentrates in them.</li>
+</ul>
+
+<h2>Tests that check the maths, not just the code</h2>
+<ul>
+<li><strong>No look-ahead:</strong> corrupt every return after day <em>t</em> and assert every rebalance decision up to <em>t</em> is unchanged.</li>
+<li><strong>Optimiser optimality:</strong> minimum variance must beat 500 random long-only portfolios on variance, and max-Sharpe must beat them on Sharpe.</li>
+<li><strong>Risk parity exactness:</strong> risk contributions must be equal to 1e-6.</li>
+<li><strong>HRP robustness:</strong> 50/50 across two uncorrelated clusters, and it must survive a singular covariance matrix.</li>
+<li><strong>Ledoit-Wolf:</strong> the vectorised implementation must match the paper's per-observation loop.</li>
+</ul>
+
+<h2>The dashboard</h2>
+<p>Besides the results, the dashboard has a portfolio builder: set weights and it computes expected return, volatility, the risk-contribution split and a 4,000-path one-year Monte Carlo VaR/CVaR in the browser from real daily returns, then plots the portfolio against the efficient frontier.</p>
+
+  </article>
+  <nav class="next" aria-label="More case studies"><a href="/work/voiceforge/">← VoiceForge</a><a href="/#work">All work →</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Vishal Khatawate · Bengaluru, India</span>
+    <span><a href="mailto:vhkhatawate@gmail.com">vhkhatawate@gmail.com</a> · <a href="https://www.linkedin.com/in/vishal-khatawate/" rel="noopener">LinkedIn</a> · <a href="https://github.com/Valgha" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+<script>document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('vk-theme',n);}catch(e){}});</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceForge: case study · Vishal Khatawate</title>
+<meta name="description" content="A real-time voice agent over WebSockets: streaming voice detection, speech-to-text, a LangGraph tool-calling agent and sentence-streamed text-to-speech,…">
+<meta name="author" content="Vishal Khatawate">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://valgha.github.io/work/voiceforge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vishal Khatawate">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="VoiceForge: case study · Vishal Khatawate">
+<meta property="og:description" content="A real-time voice agent over WebSockets: streaming voice detection, speech-to-text, a LangGraph tool-calling agent and sentence-streamed text-to-speech,…">
+<meta property="og:url" content="https://valgha.github.io/work/voiceforge/">
+<meta property="og:image" content="https://valgha.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vishal Khatawate: AI/ML Engineer and Forward Deployed Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VoiceForge: case study · Vishal Khatawate">
+<meta name="twitter:description" content="A real-time voice agent over WebSockets: streaming voice detection, speech-to-text, a LangGraph tool-calling agent and sentence-streamed text-to-speech,…">
+<meta name="twitter:image" content="https://valgha.github.io/og-image.png">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="me" href="https://www.linkedin.com/in/vishal-khatawate/">
+<link rel="me" href="https://github.com/Valgha">
+<link rel="stylesheet" href="/assets/site.css?v=04a378d8">
+<script>(function(){try{var t=localStorage.getItem('vk-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://valgha.github.io/work/voiceforge/",
+   "url": "https://valgha.github.io/work/voiceforge/",
+   "name": "VoiceForge: case study",
+   "isPartOf": {
+    "@id": "https://valgha.github.io/#website"
+   },
+   "about": {
+    "@id": "https://valgha.github.io/work/voiceforge/#work"
+   },
+   "author": {
+    "@id": "https://valgha.github.io/#person"
+   },
+   "dateModified": "2026-12-10"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://valgha.github.io/work/voiceforge/#work",
+   "name": "VoiceForge",
+   "description": "A real-time voice agent over WebSockets: streaming voice detection, speech-to-text, a LangGraph tool-calling agent and sentence-streamed text-to-speech, with barge-in that also corrects the agent's memory.",
+   "url": "https://valgha.github.io/work/voiceforge/",
+   "author": {
+    "@id": "https://valgha.github.io/#person"
+   },
+   "keywords": "LangGraph, WebSockets, FastAPI, STT / TTS, asyncio",
+   "codeRepository": "https://github.com/Valgha/voiceforge",
+   "programmingLanguage": "Python"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://valgha.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://valgha.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "VoiceForge",
+     "item": "https://valgha.github.io/work/voiceforge/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://valgha.github.io/#person",
+   "name": "Vishal Khatawate",
+   "url": "https://valgha.github.io/",
+   "jobTitle": "AI/ML Engineer · Forward Deployed Engineer",
+   "sameAs": [
+    "https://www.linkedin.com/in/vishal-khatawate/",
+    "https://github.com/Valgha"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">Vishal Khatawate <span>· AI/ML Engineer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work" class="hide-sm" aria-current=page>Work</a><a href="/#experience" class="hide-sm">Experience</a><a href="/#about" class="hide-sm">About</a>
+      <a class="resume" href="/Vishal_Khatawate_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#work">Work</a> / VoiceForge</nav>
+  <header class="cs-head">
+    <p class="eyebrow">Open source</p>
+    <h1>VoiceForge</h1>
+    <p class="lede">A real-time voice agent over WebSockets: streaming voice detection, speech-to-text, a LangGraph tool-calling agent and sentence-streamed text-to-speech, with barge-in that also corrects the agent's memory.</p>
+    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="https://github.com/Valgha/voiceforge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code ↗</a></div>
+    <dl class="meta"><div><dt>Role</dt><dd>Sole author</dd></div><div><dt>Stack</dt><dd>Python · LangGraph · FastAPI WebSockets</dd></div><div><dt>Quality</dt><dd>mypy strict · end-to-end tests · CI</dd></div><div><dt>Status</dt><dd>Open source · MIT</dd></div></dl>
+    <p class="source" style="margin-top:12px">Runs locally with an OpenAI key. The demo agent is a dental-clinic receptionist that checks availability, books and cancels appointments, and hands emergencies to a human.</p>
+  </header>
+  <figure class="diagram"><svg viewBox="0 0 890 210" role="img" aria-label="VoiceForge streaming pipeline" xmlns="http://www.w3.org/2000/svg"><title>VoiceForge streaming pipeline</title>
+<rect class="d-box" x="10" y="70" width="118" height="58" rx="8"/>
+<text class="d-t" x="69.0" y="95.5" text-anchor="middle">Caller</text>
+<text class="d-s" x="69.0" y="111.5" text-anchor="middle">browser mic</text>
+<rect class="d-box" x="160" y="70" width="118" height="58" rx="8"/>
+<text class="d-t" x="219.0" y="95.5" text-anchor="middle">EnergyVAD</text>
+<text class="d-s" x="219.0" y="111.5" text-anchor="middle">end of turn</text>
+<rect class="d-box" x="310" y="70" width="118" height="58" rx="8"/>
+<text class="d-t" x="369.0" y="95.5" text-anchor="middle">Speech-to-text</text>
+<text class="d-s" x="369.0" y="111.5" text-anchor="middle">per utterance</text>
+<rect class="d-box" x="460" y="70" width="118" height="58" rx="8"/>
+<text class="d-t" x="519.0" y="95.5" text-anchor="middle">LangGraph agent</text>
+<text class="d-s" x="519.0" y="111.5" text-anchor="middle">tool calls</text>
+<rect class="d-box hl" x="610" y="70" width="118" height="58" rx="8"/>
+<text class="d-t" x="669.0" y="95.5" text-anchor="middle">Sentence buffer</text>
+<text class="d-s" x="669.0" y="111.5" text-anchor="middle">streams sentences</text>
+<rect class="d-box" x="760" y="70" width="118" height="58" rx="8"/>
+<text class="d-t" x="819.0" y="95.5" text-anchor="middle">Text-to-speech</text>
+<text class="d-s" x="819.0" y="111.5" text-anchor="middle">per sentence</text>
+<polyline class="d-l" points="128,99 160,99"/>
+<polygon class="d-arrow" points="160,99 152.0,103.5 152.0,94.5"/>
+<polyline class="d-l" points="278,99 310,99"/>
+<polygon class="d-arrow" points="310,99 302.0,103.5 302.0,94.5"/>
+<polyline class="d-l" points="428,99 460,99"/>
+<polygon class="d-arrow" points="460,99 452.0,103.5 452.0,94.5"/>
+<polyline class="d-l" points="578,99 610,99"/>
+<polygon class="d-arrow" points="610,99 602.0,103.5 602.0,94.5"/>
+<polyline class="d-l" points="728,99 760,99"/>
+<polygon class="d-arrow" points="760,99 752.0,103.5 752.0,94.5"/>
+<polyline class="d-l acc" points="819,128 819,180 69,180 69,128"/>
+<polygon class="d-arrow acc" points="69,128 73.5,136.0 64.5,136.0"/>
+<text class="d-lbl" x="444" y="198" text-anchor="middle">audio plays while the next sentence is generated</text>
+<polyline class="d-l dash" points="219,70 219,36 669,36 669,70"/>
+<polygon class="d-arrow" points="669,70 664.5,62.0 673.5,62.0"/>
+<text class="d-lbl" x="444" y="28" text-anchor="middle">barge-in: caller speaks → cancel LLM + TTS, rewrite memory to what was heard</text>
+</svg><figcaption>The stages overlap: each finished sentence goes to TTS while the agent is still generating the next one.</figcaption></figure>
+  <article class="prose">
+
+<h2>The problem</h2>
+<p>In a phone conversation, the number that decides whether an agent feels human is <strong>time from the end of the caller's speech to the first audio back</strong>. A naive pipeline waits for the full LLM reply and then synthesises all of it. I've shipped voice agents in production (80%+ containment at work), and latency and interruptions are where they usually feel robotic.</p>
+
+<h2>Result</h2>
+<figure class="diagram"><svg viewBox="0 0 640 140" role="img" aria-label="Time to first audio: sequential vs sentence-streamed" xmlns="http://www.w3.org/2000/svg"><title>Time to first audio: sequential vs sentence-streamed</title>
+<text class="d-t" x="0" y="18">Sequential (full reply → full TTS)</text>
+<rect class="d-box" x="0" y="28" width="242" height="20" rx="4"/>
+<text class="d-s" x="250" y="43">p50 1,615 ms · p95 2,364 ms</text>
+<text class="d-t" x="0" y="80">VoiceForge (sentence-streamed)</text>
+<rect class="d-box hl" x="0" y="90" width="178" height="20" rx="4"/>
+<text class="d-s" x="186" y="105">p50 1,186 ms · p95 1,593 ms</text>
+</svg><figcaption>Provider latencies are simulated (STT 250 ms, LLM first token 400 ms at 60 tokens/s, TTS first byte 200 ms) to isolate the architecture. Source: <a href="https://github.com/Valgha/voiceforge/blob/main/bench/RESULTS.md">bench/RESULTS.md</a>.</figcaption></figure>
+<p>The gap grows with reply length: the sequential pipeline's wait grows with every sentence, while the streamed one only waits for the first.</p>
+
+<h2>Barge-in done properly</h2>
+<p>Stopping audio when the caller talks over the agent is the easy half. The agent's <strong>memory</strong> must also reflect what the caller actually heard. If the agent was cut off after its first sentence, the conversation state is rewritten to that sentence plus <code>[interrupted by caller]</code>. Otherwise the model later refers to things the caller never heard ("as I mentioned, we're open evenings…"). The test suite checks that unplayed sentences are dropped from memory.</p>
+
+<h2>Design decisions</h2>
+<ul>
+<li><strong>Voice activity detection tuned for calls:</strong> an adaptive noise floor, 60 ms onset debounce, 500 ms end-of-turn hangover and 200 ms pre-roll so the first syllable isn't clipped.</li>
+<li><strong>A sentence buffer that understands speech:</strong> it releases speakable sentences from the token stream, holds back abbreviations like "Dr.", and splits run-on clauses at commas.</li>
+<li><strong>Producer and consumer tasks in an asyncio TaskGroup</strong> (LLM to sentences, sentences to TTS to socket), so cancellation on barge-in is clean.</li>
+<li><strong>Per-turn telemetry:</strong> STT time, first token, first audio, total and tools used are shown live in the browser and logged per call.</li>
+<li><strong>Tests without API keys:</strong> a scripted chat model streams tokens and emits tool calls like a real one, so CI covers VAD, streaming, tool calls, barge-in and the WebSocket end to end.</li>
+</ul>
+
+  </article>
+  <nav class="next" aria-label="More case studies"><a href="/work/ragbench/">← RAGBench</a><a href="/work/quantforge/">QuantForge →</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Vishal Khatawate · Bengaluru, India</span>
+    <span><a href="mailto:vhkhatawate@gmail.com">vhkhatawate@gmail.com</a> · <a href="https://www.linkedin.com/in/vishal-khatawate/" rel="noopener">LinkedIn</a> · <a href="https://github.com/Valgha" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+<script>document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('vk-theme',n);}catch(e){}});</script>
+</body>
+</html>

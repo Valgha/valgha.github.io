@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Vishal Khatawate</title>
+<meta name="robots" content="noindex">
+<script>
+  // Old project URL (valgha.github.io/vishalkhatawate.github.io/...) → new root URL
+  (function () {
+    var old = '/vishalkhatawate.github.io';
+    var p = location.pathname;
+    if (p.toLowerCase().indexOf(old) === 0) {
+      location.replace('/' + p.slice(old.length).replace(/^\/+/, '') + location.search + location.hash);
+    }
+  })();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v={{CSS_V}}">
+{{THEME_JS}}
+</head>
+<body>
+<main class="container narrow" style="padding:16vh 24px">
+  <p class="eyebrow">404</p>
+  <h1>This page doesn't exist.</h1>
+  <p>The link may be old or mistyped. Everything is on the home page.</p>
+  <div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="/">Go to the portfolio</a><a class="btn" href="/#work">See projects</a></div>
+</main>
+</body>
+</html>

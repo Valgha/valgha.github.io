@@ -1,0 +1,98 @@
+
+<section class="hero container">
+  <span class="status">Open to new roles · Bengaluru · open to relocation</span>
+  <h1>{{NAME}}</h1>
+  <p class="role">AI/ML Engineer · Forward Deployed Engineer</p>
+  <p class="lede">I build production LLM systems end to end: agents, retrieval, voice AI, and the backends and cloud infrastructure they run on. I like work where the result is measurable, and I measure it.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="{{RESUME}}" target="_blank" rel="noopener">{{ICON_dl}}Download resume</a>
+    <a class="btn" href="mailto:{{EMAIL}}">{{ICON_mail}}Email</a>
+    <a class="btn" href="{{LINKEDIN}}" target="_blank" rel="noopener">{{ICON_in}}LinkedIn</a>
+    <a class="btn" href="{{GITHUB}}" target="_blank" rel="noopener">{{ICON_gh}}GitHub</a>
+  </div>
+  <div class="facts" aria-label="Highlights">
+    <div><b>12×</b><span>CRM lead throughput, 5K → 60K/day</span></div>
+    <div><b>35%</b><span>lower LLM inference cost</span></div>
+    <div><b>80%+</b><span>voice-agent containment in production</span></div>
+    <div><b>3+ years</b><span>shipping production AI</span></div>
+  </div>
+</section>
+
+<section class="section container" id="work">
+  <div class="section-head"><h2>Selected work</h2><p>Each project has a write-up with architecture, decisions and measured results.</p></div>
+  <div class="projects">
+{{CARDS}}
+  </div>
+  <h3 style="margin:40px 0 12px">Other projects</h3>
+  <ul class="list">
+{{OTHER}}
+  </ul>
+</section>
+
+<section class="section container" id="experience">
+  <div class="section-head"><h2>Experience</h2><p><a href="{{RESUME}}" target="_blank" rel="noopener">Full resume (PDF)</a></p></div>
+  <div class="job">
+    <div class="when"><b>Bespoke Technology</b>Nov 2025 – present<br>Bengaluru · clients: NuPlay.ai, Nucleus</div>
+    <div>
+      <h3>Software Engineer, Forward Deployed AI Engineer</h3>
+      <ul>
+        <li>Scaled CRM lead processing <strong>12× (5K → 60K leads/day)</strong> by diagnosing a production LeadSquared API rate-limit failure that was silently dropping leads.</li>
+        <li>Cut LLM inference cost <strong>35%</strong> and raised cache hit rate from 40% to 78% with TTS response caching and prompt/token optimisation.</li>
+        <li>Led the company's first tri-party voice-agent workflow (caller, LLM, third-party APIs) to <strong>80%+ production containment</strong>.</li>
+        <li>Built reusable orchestration components (API connectors, conditional routing, parallel execution), cutting integration effort <strong>40%</strong> across 6+ enterprise clients; designed LLM evaluation benchmarks that gate releases.</li>
+        <li>Built the AI layer of <a href="/work/nucleus/">Nucleus</a>, an AI-native HRMS: a LangGraph agent with 75 role-scoped tools and page-cited policy RAG, plus FastAPI services (650+ tests) on AWS.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when"><b>Vocab.AI / IIIT Dharwad</b>Aug 2023 – Sep 2025<br>Dharwad, India</div>
+    <div>
+      <h3>AI/ML Developer</h3>
+      <ul>
+        <li>Built CUDA-accelerated NLP intent-classification and query-understanding models in PyTorch with <strong>88%+ intent accuracy</strong>.</li>
+        <li>Built an LLM evaluation pipeline scoring <strong>1,500+ customer-service transcripts a day</strong> on empathy, clarity and response quality.</li>
+        <li>Improved computer-vision search ranking by <strong>12%</strong> through feature engineering and similarity scoring.</li>
+        <li>Shipped CNN/OpenCV modules for blur, face and image-quality detection; helped cut production defects 30% through code reviews.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="about">
+  <div class="two-col">
+    <div>
+      <h2>About</h2>
+      <p>I'm a Forward Deployed AI Engineer: I sit close to the customer, own an implementation end to end and make it work in their environment, whether that's a CRM integration, a voice agent on real phone lines or an assistant on top of an HR system.</p>
+      <p>Most of my work is the unglamorous part of AI products: evaluation, caching, rate limits, failure handling and cost. My open-source projects follow the same habit. Each one has a benchmark, and the write-ups include the results that didn't go my way.</p>
+      <p>Languages: English, Hindi, Kannada.</p>
+    </div>
+    <div>
+      <h2>Education &amp; certifications</h2>
+      <ul class="plain">
+        <li><b>B.E. Computer Science</b><br>Visvesvaraya Technological University · 2019–2023 · CGPA 8.23/10</li>
+        <li><b>Microsoft Azure AI Fundamentals</b><br>Document Intelligence &amp; Knowledge Mining</li>
+        <li><b>Google Cloud Ready Facilitator</b><br>15 skill badges</li>
+        <li><b>National hackathon semi-finalist</b> · elected department president</li>
+      </ul>
+    </div>
+  </div>
+  <h2 style="margin-top:44px">Skills</h2>
+  <dl class="skills">
+    <dt>LLMs &amp; agents</dt><dd>LangGraph, LangChain, OpenAI, Claude, Gemini, tool calling, multi-agent, prompt design, LLM evals, semantic caching</dd>
+    <dt>Retrieval</dt><dd>Hybrid BM25 + dense, RRF, reranking, FAISS, BGE and Sentence Transformers embeddings, chunking, citation checking</dd>
+    <dt>ML, NLP &amp; vision</dt><dd>PyTorch, CUDA, Hugging Face, TensorFlow, scikit-learn, ONNX, NER, OCR, OpenCV</dd>
+    <dt>Backend</dt><dd>Python, FastAPI, Flask, SQLAlchemy, PostgreSQL, Redis, ClickHouse, WebSockets, Node.js, TypeScript</dd>
+    <dt>Frontend</dt><dd>React, Next.js</dd>
+    <dt>Cloud &amp; ops</dt><dd>AWS (ECS Fargate, RDS, S3, ALB, SQS), GCP, Azure, Docker, GitHub Actions, Prometheus, Grafana, Render</dd>
+  </dl>
+</section>
+
+<section class="contact container" id="contact">
+  <h2>Let's talk</h2>
+  <p>I'm looking for Forward Deployed Engineering, AI/ML and applied-AI roles. Based in Bengaluru and open to relocation.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="mailto:{{EMAIL}}">{{ICON_mail}}{{EMAIL}}</a>
+    <a class="btn" href="{{LINKEDIN}}" target="_blank" rel="noopener">{{ICON_in}}LinkedIn</a>
+    <a class="btn" href="{{RESUME}}" target="_blank" rel="noopener">{{ICON_dl}}Resume (PDF)</a>
+  </div>
+</section>

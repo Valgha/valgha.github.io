@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGBench: case study · Vishal Khatawate</title>
+<meta name="description" content="Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on a public benchmark with human relevance labels. CI…">
+<meta name="author" content="Vishal Khatawate">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://valgha.github.io/work/ragbench/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vishal Khatawate">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="RAGBench: case study · Vishal Khatawate">
+<meta property="og:description" content="Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on a public benchmark with human relevance labels. CI…">
+<meta property="og:url" content="https://valgha.github.io/work/ragbench/">
+<meta property="og:image" content="https://valgha.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vishal Khatawate: AI/ML Engineer and Forward Deployed Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAGBench: case study · Vishal Khatawate">
+<meta name="twitter:description" content="Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on a public benchmark with human relevance labels. CI…">
+<meta name="twitter:image" content="https://valgha.github.io/og-image.png">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="me" href="https://www.linkedin.com/in/vishal-khatawate/">
+<link rel="me" href="https://github.com/Valgha">
+<link rel="stylesheet" href="/assets/site.css?v=04a378d8">
+<script>(function(){try{var t=localStorage.getItem('vk-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://valgha.github.io/work/ragbench/",
+   "url": "https://valgha.github.io/work/ragbench/",
+   "name": "RAGBench: case study",
+   "isPartOf": {
+    "@id": "https://valgha.github.io/#website"
+   },
+   "about": {
+    "@id": "https://valgha.github.io/work/ragbench/#work"
+   },
+   "author": {
+    "@id": "https://valgha.github.io/#person"
+   },
+   "dateModified": "2026-12-10"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://valgha.github.io/work/ragbench/#work",
+   "name": "RAGBench",
+   "description": "Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on a public benchmark with human relevance labels. CI fails if a change makes retrieval worse.",
+   "url": "https://valgha.github.io/work/ragbench/",
+   "author": {
+    "@id": "https://valgha.github.io/#person"
+   },
+   "keywords": "Python, BM25, ONNX, BEIR, FastAPI",
+   "codeRepository": "https://github.com/Valgha/ragbench",
+   "programmingLanguage": "Python"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://valgha.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://valgha.github.io/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "RAGBench",
+     "item": "https://valgha.github.io/work/ragbench/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://valgha.github.io/#person",
+   "name": "Vishal Khatawate",
+   "url": "https://valgha.github.io/",
+   "jobTitle": "AI/ML Engineer · Forward Deployed Engineer",
+   "sameAs": [
+    "https://www.linkedin.com/in/vishal-khatawate/",
+    "https://github.com/Valgha"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">Vishal Khatawate <span>· AI/ML Engineer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work" class="hide-sm" aria-current=page>Work</a><a href="/#experience" class="hide-sm">Experience</a><a href="/#about" class="hide-sm">About</a>
+      <a class="resume" href="/Vishal_Khatawate_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#work">Work</a> / RAGBench</nav>
+  <header class="cs-head">
+    <p class="eyebrow">Open source</p>
+    <h1>RAGBench</h1>
+    <p class="lede">Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on a public benchmark with human relevance labels. CI fails if a change makes retrieval worse.</p>
+    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="https://github.com/Valgha/ragbench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code ↗</a><a class="btn" href="https://ragbench-uk62.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></div>
+    <dl class="meta"><div><dt>Role</dt><dd>Sole author</dd></div><div><dt>Stack</dt><dd>Python · numpy · ONNX · FastAPI</dd></div><div><dt>Evaluation</dt><dd>BEIR SciFact · 300 judged queries</dd></div><div><dt>Status</dt><dd>Live demo · MIT</dd></div></dl>
+    <p class="source" style="margin-top:12px">The demo answers questions about retrieval from a small corpus. Free tier, so the first request after idle takes 30–60 seconds.</p>
+  </header>
+  <figure class="diagram"><svg viewBox="0 0 920 265" role="img" aria-label="RAGBench retrieval pipeline" xmlns="http://www.w3.org/2000/svg"><title>RAGBench retrieval pipeline</title>
+<rect class="d-box" x="10" y="20" width="120" height="50" rx="8"/>
+<text class="d-t" x="70.0" y="49.0" text-anchor="middle">Documents</text>
+<rect class="d-box" x="170" y="20" width="130" height="50" rx="8"/>
+<text class="d-t" x="235.0" y="41.5" text-anchor="middle">Chunker</text>
+<text class="d-s" x="235.0" y="57.5" text-anchor="middle">sentence-aware</text>
+<rect class="d-store" x="170" y="110" width="130" height="76" rx="8"/>
+<text class="d-t" x="235.0" y="137.0" text-anchor="middle">Indexes</text>
+<text class="d-s" x="235.0" y="153.0" text-anchor="middle">BM25 · from scratch</text>
+<text class="d-s" x="235.0" y="168.0" text-anchor="middle">Dense · bge-small</text>
+<line class="d-l" x1="170" y1="117" x2="300" y2="117"/>
+<rect class="d-box" x="10" y="122" width="120" height="50" rx="8"/>
+<text class="d-t" x="70.0" y="151.0" text-anchor="middle">Question</text>
+<rect class="d-box hl" x="340" y="122" width="120" height="50" rx="8"/>
+<text class="d-t" x="400.0" y="143.5" text-anchor="middle">RRF fusion</text>
+<text class="d-s" x="400.0" y="159.5" text-anchor="middle">k = 60</text>
+<rect class="d-box" x="500" y="122" width="120" height="50" rx="8"/>
+<text class="d-t" x="560.0" y="143.5" text-anchor="middle">Generator</text>
+<text class="d-s" x="560.0" y="159.5" text-anchor="middle">numbered sources</text>
+<rect class="d-box" x="660" y="122" width="120" height="50" rx="8"/>
+<text class="d-t" x="720.0" y="143.5" text-anchor="middle">Citation check</text>
+<text class="d-s" x="720.0" y="159.5" text-anchor="middle">flags uncited claims</text>
+<rect class="d-box" x="810" y="122" width="100" height="50" rx="8"/>
+<text class="d-t" x="860.0" y="143.5" text-anchor="middle">Answer</text>
+<text class="d-s" x="860.0" y="159.5" text-anchor="middle">+ sources</text>
+<rect class="d-box" x="410" y="210" width="160" height="46" rx="8" stroke-dasharray="5 4"/>
+<text class="d-t" x="490.0" y="229.5" text-anchor="middle">Cross-encoder rerank</text>
+<text class="d-s" x="490.0" y="245.5" text-anchor="middle">optional · off by default</text>
+<polyline class="d-l" points="130,45 170,45"/>
+<polygon class="d-arrow" points="170,45 162.0,49.5 162.0,40.5"/>
+<polyline class="d-l" points="235,70 235,110"/>
+<polygon class="d-arrow" points="235,110 230.5,102.0 239.5,102.0"/>
+<polyline class="d-l" points="130,147 170,147"/>
+<polygon class="d-arrow" points="170,147 162.0,151.5 162.0,142.5"/>
+<polyline class="d-l" points="300,147 340,147"/>
+<polygon class="d-arrow" points="340,147 332.0,151.5 332.0,142.5"/>
+<text class="d-lbl" x="320" y="139" text-anchor="middle">top 100</text>
+<polyline class="d-l" points="460,147 500,147"/>
+<polygon class="d-arrow" points="500,147 492.0,151.5 492.0,142.5"/>
+<text class="d-lbl" x="480" y="140" text-anchor="middle">top k</text>
+<polyline class="d-l" points="620,147 660,147"/>
+<polygon class="d-arrow" points="660,147 652.0,151.5 652.0,142.5"/>
+<polyline class="d-l" points="780,147 810,147"/>
+<polygon class="d-arrow" points="810,147 802.0,151.5 802.0,142.5"/>
+<polyline class="d-l dash" points="390,172 390,233 410,233"/>
+<polygon class="d-arrow" points="410,233 402.0,237.5 402.0,228.5"/>
+<polyline class="d-l dash" points="570,233 590,233 590,172"/>
+<polygon class="d-arrow" points="590,172 594.5,180.0 585.5,180.0"/>
+</svg><figcaption>Pipeline. The reranker is supported but off by default, because the benchmark showed it lowers quality on this data.</figcaption></figure>
+  <article class="prose">
+
+<h2>The problem</h2>
+<p>Dense retrieval misses exact identifiers (product codes, error numbers, rare names), and keyword search misses paraphrases. Most RAG demos pick one and tune by eye on a few examples. I wanted a pipeline where <strong>every retrieval choice is measured</strong> on hundreds of human-judged queries before it ships.</p>
+
+<h2>Results on BEIR SciFact</h2>
+<p>5,183 documents and 300 queries with human relevance judgements, CPU only.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th class=num>nDCG@10</th><th class=num>Recall@100</th><th class=num>MRR@10</th><th class=num>p50 latency</th></tr></thead><tbody><tr><td>BM25 (from scratch)</td><td class=num>0.683</td><td class=num>0.922</td><td class=num>0.648</td><td class=num>0.7 ms</td></tr><tr><td>Dense (bge-small, ONNX)</td><td class=num>0.720</td><td class=num>0.953</td><td class=num>0.685</td><td class=num>19 ms</td></tr><tr class="win"><td>Hybrid (BM25 + dense, RRF)</td><td class=num>0.733</td><td class=num>0.965</td><td class=num>0.702</td><td class=num>21 ms</td></tr><tr><td>BM25 + cross-encoder rerank</td><td class=num>0.689</td><td class=num>0.922</td><td class=num>0.659</td><td class=num>4.7 s</td></tr><tr><td>Hybrid + cross-encoder rerank</td><td class=num>0.699</td><td class=num>0.965</td><td class=num>0.666</td><td class=num>3.9 s</td></tr></tbody></table></div>
+<p class="source">Source: <a href="https://github.com/Valgha/ragbench/blob/main/results/scifact.md">results/scifact.md</a>. Reproduce with <code>uv run python -m ragbench.eval.run --dataset scifact</code>.</p>
+<div class="callout"><p><strong>The finding that mattered:</strong> the off-the-shelf cross-encoder reranker <em>lowered</em> hybrid quality from 0.733 to 0.699, at about 200× the latency. It was trained on web search queries; SciFact queries are scientific claims. Without an evaluation harness that would have shipped as an "improvement". The API defaults to hybrid without reranking.</p></div>
+
+<h2>Design decisions</h2>
+<ul>
+<li><strong>BM25 written from scratch</strong> (numpy inverted index, Snowball stemming, k1=0.9, b=0.4). It scores 0.683 where the BEIR paper reports 0.665 for Elasticsearch BM25, so the harness reproduces the published baseline.</li>
+<li><strong>Reciprocal Rank Fusion (k=60).</strong> It merges rankings, not scores, so BM25 scores and cosine similarities combine without normalisation or weight tuning: +0.050 over BM25 and +0.013 over dense, for about 1 ms more than dense alone.</li>
+<li><strong>Chunk on sentence boundaries.</strong> Chunks are what get cited, so they must be quotable; a one-sentence overlap keeps answers that span a boundary retrievable.</li>
+<li><strong>Citations are verified, not trusted.</strong> Each answer reports citations to sources that weren't shown and sentences with no citation. Questions the corpus can't answer get an explicit refusal instead of a guess.</li>
+<li><strong>No PyTorch in the image.</strong> Embeddings run through ONNX (fastembed), which keeps the container small enough for a free host.</li>
+</ul>
+
+<h2>CI as a quality gate</h2>
+<p>Every push re-evaluates BM25 on SciFact and fails if nDCG@10 drops below 0.67. A weekly workflow re-embeds the corpus and fails if hybrid fusion stops beating both single retrievers.</p>
+
+  </article>
+  <nav class="next" aria-label="More case studies"><a href="/work/llm-gateway/">← LLM Gateway</a><a href="/work/voiceforge/">VoiceForge →</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Vishal Khatawate · Bengaluru, India</span>
+    <span><a href="mailto:vhkhatawate@gmail.com">vhkhatawate@gmail.com</a> · <a href="https://www.linkedin.com/in/vishal-khatawate/" rel="noopener">LinkedIn</a> · <a href="https://github.com/Valgha" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+<script>document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('vk-theme',n);}catch(e){}});</script>
+</body>
+</html>
