@@ -11,9 +11,9 @@ def table(head, rows, win=None, num_from=1):
     return f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
 
 
-NUCLEUS_BODY = """
+HRMS_BODY = """
 <h2>The problem</h2>
-<p>HR platforms are mostly forms. Applying for leave, checking a payslip or finding the right clause in a 40-page policy PDF all take more clicks and reading than the question deserves. Nucleus is an AI-native HRMS, and my job was to make the assistant genuinely useful <strong>without letting it do anything the user isn't allowed to do</strong>.</p>
+<p>HR platforms are mostly forms. Applying for leave, checking a payslip or finding the right clause in a 40-page policy PDF all take more clicks and reading than the question deserves. This one is an AI-native HRMS, and my job was to make the assistant genuinely useful <strong>without letting it do anything the user isn't allowed to do</strong>.</p>
 
 <h2>What I built</h2>
 <h3>An agent that acts with the user's permissions, not more</h3>
@@ -158,17 +158,17 @@ QUANTFORGE_BODY = """
 
 CASES = [
     {
-        "slug": "nucleus", "name": "Nucleus: AI layer for an HR platform", "short": "Nucleus AI layer", "kind": "Client work",
+        "slug": "hrms-ai", "name": "AI layer for an HR platform", "short": "HR platform AI layer", "kind": "Client work",
         "badge": ("prod", "In production"),
-        "one": "Built the AI layer of Nucleus, an AI-native HRMS, so employees ask questions and take actions in plain language instead of clicking through forms and reading policy PDFs.",
+        "one": "Built the AI layer of an AI-native HRMS, so employees ask questions and take actions in plain language instead of clicking through forms and reading policy PDFs.",
         "metric": ("75 tools", "role-scoped, across OpenAI, Claude and Gemini, with the user's OK on every write"),
         "tags": ["LangGraph", "RAG", "FastAPI", "PostgreSQL", "Next.js", "AWS"],
         "meta": [("Role", "Forward Deployed AI Engineer"), ("Context", "Client of Bespoke Technology"), ("Stack", "LangGraph · FastAPI · Next.js · AWS"), ("Status", "In production")],
         "links": [],
         "note": "Proprietary client codebase, so there's no public repo or demo. Happy to walk through the architecture in an interview.",
-        "diagram": "nucleus",
+        "diagram": "hrms",
         "caption": "Simplified architecture. The agent reaches the same FastAPI services the UI uses, through tools scoped to the signed-in user's role.",
-        "body": NUCLEUS_BODY,
+        "body": HRMS_BODY,
     },
     {
         "slug": "llm-gateway", "name": "LLM Gateway", "short": "LLM Gateway", "kind": "Open source", "badge": ("live", "Live demo"),

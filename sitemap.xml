@@ -2,32 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://valgha.github.io/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://valgha.github.io/work/nucleus/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://valgha.github.io/work/hrms-ai/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://valgha.github.io/work/llm-gateway/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://valgha.github.io/work/ragbench/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://valgha.github.io/work/voiceforge/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://valgha.github.io/work/quantforge/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

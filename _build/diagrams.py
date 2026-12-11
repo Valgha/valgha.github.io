@@ -1,7 +1,7 @@
 from svg import box, store, arrow, text, svg
 
 
-def nucleus():
+def hrms():
     b = []
     b.append('<rect class="d-l dash" x="356" y="8" width="410" height="374" rx="12"/>')
     b.append(text(368, 372, "AWS: ECS Fargate · ALB · RDS · SQS · S3 · Secrets Manager"))
@@ -25,7 +25,7 @@ def nucleus():
     b.append(arrow([(540, 262), (600, 262)]))
     b.append(arrow([(540, 285), (570, 285), (570, 325), (600, 325)]))
     b.append(arrow([(850, 168), (850, 262), (750, 262)], "sync + chunk", (842, 222), anchor="end"))
-    return svg(920, 390, "\n".join(b), "Nucleus AI layer architecture")
+    return svg(920, 390, "\n".join(b), "HR platform AI layer architecture")
 
 
 def llm_gateway():
