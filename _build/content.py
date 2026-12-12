@@ -221,8 +221,8 @@ CASES = [
 ]
 
 OTHER = [
-    ("Ghadvat Gita Assisstant", "A chat assistant for the Bhagavad Gita that uses no AI: a hand-curated index maps everyday situations (“I'm lost”, “I can't focus”) to the actual verses, shown in Sanskrit with English translation. All 700 verses, keyword and phrase matching with a TF-IDF fallback, static and offline.",
-     [("Live", "https://valgha.github.io/gita-assistant/"), ("Code", "https://github.com/Valgha/gita-assistant")]),
+    ("Bhagavad Gita Assistant", "A chat assistant for the Bhagavad Gita that uses no AI: a hand-curated index maps everyday situations (“I'm lost”, “I can't focus”) to the actual verses, shown in Sanskrit with English translation and a Hindi voice recitation. All 700 verses, keyword and phrase matching with a TF-IDF fallback, static and offline.",
+     [("Live", "https://valgha.github.io/bhagavad-gita-assistant/"), ("Code", "https://github.com/Valgha/bhagavad-gita-assistant")]),
     ("Dijkstra Playground", "Interactive shortest-path visualiser and JSON API. Zero-dependency Node server with CSP, rate limiting, gzip/ETag and 24 tests, including a randomised check against Floyd–Warshall.",
      [("Live", "https://dijkstra-pathfinder-pi8e.onrender.com"), ("Code", "https://github.com/Valgha/dijkstra-pathfinder")]),
     ("MCPxconnect", "Event-driven trading engine for Angel One SmartAPI where backtest, paper and live trading share one code path, with risk limits, a kill switch, tick record/replay and a two-lock guard on real orders.",
