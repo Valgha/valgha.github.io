@@ -50,7 +50,7 @@
    "author": {
     "@id": "https://valgha.github.io/#person"
    },
-   "dateModified": "2026-12-12"
+   "dateModified": "2026-12-28"
   },
   {
    "@type": "SoftwareSourceCode",
@@ -126,9 +126,9 @@
     <p class="eyebrow">Open source</p>
     <h1>RAGBench</h1>
     <p class="lede">Hybrid retrieval (BM25 + dense + reciprocal rank fusion) with machine-checked citations, evaluated on a public benchmark with human relevance labels. CI fails if a change makes retrieval worse.</p>
-    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="https://github.com/Valgha/ragbench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code ↗</a><a class="btn" href="https://ragbench-uk62.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></div>
+    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="https://github.com/Valgha/ragbench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code ↗</a><a class="btn" href="https://valgha.github.io/ragbench/" target="_blank" rel="noopener">Live demo ↗</a></div>
     <dl class="meta"><div><dt>Role</dt><dd>Sole author</dd></div><div><dt>Stack</dt><dd>Python · numpy · ONNX · FastAPI</dd></div><div><dt>Evaluation</dt><dd>BEIR SciFact · 300 judged queries</dd></div><div><dt>Status</dt><dd>Live demo · MIT</dd></div></dl>
-    <p class="source" style="margin-top:12px">The demo answers questions about retrieval from a small corpus. Free tier, so the first request after idle takes 30–60 seconds.</p>
+    <p class="source" style="margin-top:12px">The demo runs in your browser. Ask about retrieval, or add your own text. Keyword search is instant; the hybrid mode downloads a 34 MB model once.</p>
   </header>
   <figure class="diagram"><svg viewBox="0 0 920 265" role="img" aria-label="RAGBench retrieval pipeline" xmlns="http://www.w3.org/2000/svg"><title>RAGBench retrieval pipeline</title>
 <rect class="d-box" x="10" y="20" width="120" height="50" rx="8"/>
@@ -196,7 +196,7 @@
 <li><strong>Reciprocal Rank Fusion (k=60).</strong> It merges rankings, not scores, so BM25 scores and cosine similarities combine without normalisation or weight tuning: +0.050 over BM25 and +0.013 over dense, for about 1 ms more than dense alone.</li>
 <li><strong>Chunk on sentence boundaries.</strong> Chunks are what get cited, so they must be quotable; a one-sentence overlap keeps answers that span a boundary retrievable.</li>
 <li><strong>Citations are verified, not trusted.</strong> Each answer reports citations to sources that weren't shown and sentences with no citation. Questions the corpus can't answer get an explicit refusal instead of a guess.</li>
-<li><strong>No PyTorch in the image.</strong> Embeddings run through ONNX (fastembed), which keeps the container small enough for a free host.</li>
+<li><strong>No PyTorch in the image.</strong> Embeddings run through ONNX (fastembed), which keeps the container small.</li>
 </ul>
 
 <h2>CI as a quality gate</h2>

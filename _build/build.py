@@ -159,7 +159,6 @@ def link(label, href):
 def card(c, featured=False):
     badge = f'<span class="badge {c["badge"][0]}">{c["badge"][1]}</span>' if c["badge"] else ""
     links = [link("Read case study →", f'/work/{c["slug"]}/')] + [link(l, h) for l, h in c["links"]]
-    wake = '<span class="muted">demo wakes in ~30–60 s</span>' if c["slug"] in ("llm-gateway", "ragbench") else ""
     tags = "".join(f"<li>{t}</li>" for t in c["tags"])
     return f"""<article class="card{" featured" if featured else ""}">
   <div class="card-top"><span class="kind">{c["kind"]}</span>{badge}</div>
@@ -167,7 +166,7 @@ def card(c, featured=False):
   <p>{c["one"]}</p>
   <div class="metric"><b>{c["metric"][0]}</b><span>{c["metric"][1]}</span></div>
   <ul class="tags">{tags}</ul>
-  <div class="card-links">{"".join(links)}{wake}</div>
+  <div class="card-links">{"".join(links)}</div>
 </article>"""
 
 

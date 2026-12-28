@@ -97,7 +97,7 @@ RAGBENCH_BODY = """
 <li><strong>Reciprocal Rank Fusion (k=60).</strong> It merges rankings, not scores, so BM25 scores and cosine similarities combine without normalisation or weight tuning: +0.050 over BM25 and +0.013 over dense, for about 1 ms more than dense alone.</li>
 <li><strong>Chunk on sentence boundaries.</strong> Chunks are what get cited, so they must be quotable; a one-sentence overlap keeps answers that span a boundary retrievable.</li>
 <li><strong>Citations are verified, not trusted.</strong> Each answer reports citations to sources that weren't shown and sentences with no citation. Questions the corpus can't answer get an explicit refusal instead of a guess.</li>
-<li><strong>No PyTorch in the image.</strong> Embeddings run through ONNX (fastembed), which keeps the container small enough for a free host.</li>
+<li><strong>No PyTorch in the image.</strong> Embeddings run through ONNX (fastembed), which keeps the container small.</li>
 </ul>
 
 <h2>CI as a quality gate</h2>
@@ -176,8 +176,8 @@ CASES = [
         "metric": ("82% cached, 0 wrong", "on a 1,500-request workload; p50 latency 655 → 67 ms"),
         "tags": ["Python", "FastAPI", "Redis", "Prometheus", "Grafana"],
         "meta": [("Role", "Sole author"), ("Stack", "Python · FastAPI · Redis · Prometheus"), ("Quality", "35 tests · mypy strict · CI"), ("Status", "Live demo · MIT")],
-        "links": [("Code", "https://github.com/Valgha/llm-gateway"), ("Live demo", "https://llm-gateway-vvfv.onrender.com/docs")],
-        "note": "The demo uses mock upstreams, so no API keys are needed; authenticate with <code>Bearer demo-key</code>. It runs on Render's free tier, so the first request after idle takes 30–60 seconds.",
+        "links": [("Code", "https://github.com/Valgha/llm-gateway"), ("Live demo", "https://valgha.github.io/llm-gateway/")],
+        "note": "The demo runs the gateway's logic in your browser with simulated providers, so it opens instantly and needs no API key. Tests check it against the Python service.",
         "diagram": "llm_gateway",
         "caption": "Request path. Redis holds the token buckets so limits are atomic across replicas; every stage exports Prometheus metrics.",
         "body": LLM_GATEWAY_BODY,
@@ -188,8 +188,8 @@ CASES = [
         "metric": ("0.733 nDCG@10", "on BEIR SciFact, beating BM25 (0.683) and dense (0.720) alone"),
         "tags": ["Python", "BM25", "ONNX", "BEIR", "FastAPI"],
         "meta": [("Role", "Sole author"), ("Stack", "Python · numpy · ONNX · FastAPI"), ("Evaluation", "BEIR SciFact · 300 judged queries"), ("Status", "Live demo · MIT")],
-        "links": [("Code", "https://github.com/Valgha/ragbench"), ("Live demo", "https://ragbench-uk62.onrender.com")],
-        "note": "The demo answers questions about retrieval from a small corpus. Free tier, so the first request after idle takes 30–60 seconds.",
+        "links": [("Code", "https://github.com/Valgha/ragbench"), ("Live demo", "https://valgha.github.io/ragbench/")],
+        "note": "The demo runs in your browser. Ask about retrieval, or add your own text. Keyword search is instant; the hybrid mode downloads a 34 MB model once.",
         "diagram": "ragbench",
         "caption": "Pipeline. The reranker is supported but off by default, because the benchmark showed it lowers quality on this data.",
         "body": RAGBENCH_BODY,
@@ -224,7 +224,7 @@ OTHER = [
     ("Bhagavad Gita Assistant", "A chat assistant for the Bhagavad Gita that uses no AI: a hand-curated index maps everyday situations (“I'm lost”, “I can't focus”) to the actual verses, shown in Sanskrit with English translation and a Hindi voice recitation. All 700 verses, keyword and phrase matching with a TF-IDF fallback, static and offline.",
      [("Live", "https://valgha.github.io/bhagavad-gita-assistant/"), ("Code", "https://github.com/Valgha/bhagavad-gita-assistant")]),
     ("Dijkstra Playground", "Interactive shortest-path visualiser and JSON API. Zero-dependency Node server with CSP, rate limiting, gzip/ETag and 24 tests, including a randomised check against Floyd–Warshall.",
-     [("Live", "https://dijkstra-pathfinder-pi8e.onrender.com"), ("Code", "https://github.com/Valgha/dijkstra-pathfinder")]),
+     [("Live", "https://valgha.github.io/dijkstra-pathfinder/"), ("Code", "https://github.com/Valgha/dijkstra-pathfinder")]),
     ("MCPxconnect", "Event-driven trading engine for Angel One SmartAPI where backtest, paper and live trading share one code path, with risk limits, a kill switch, tick record/replay and a two-lock guard on real orders.",
      [("Code", "https://github.com/Valgha/MCPxconnect")]),
     ("Financial Document Intelligence", "RAG Q&A over scanned financial PDFs: OCR and BERT NER extraction of entities, with chunks embedded in a FAISS index.",
