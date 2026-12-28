@@ -13,9 +13,17 @@ def table(head, rows, win=None, num_from=1):
 
 HRMS_BODY = """
 <h2>The problem</h2>
-<p>HR platforms are mostly forms. Applying for leave, checking a payslip or finding the right clause in a 40-page policy PDF all take more clicks and reading than the question deserves. This one is an AI-native HRMS, and my job was to make the assistant genuinely useful <strong>without letting it do anything the user isn't allowed to do</strong>.</p>
+<p>HR platforms are mostly forms. Applying for leave, checking a payslip or finding the right clause in a 40-page policy PDF all take more clicks and reading than the question deserves. This one is an AI-native HRMS, and the goal was to make the assistant genuinely useful <strong>without letting it do anything the user isn't allowed to do</strong>.</p>
 
-<h2>What I built</h2>
+<h2>My part</h2>
+<p>This was shared work in a small team. I worked on:</p>
+<ul>
+<li><strong>HR and manager actions in chat</strong>, including the approval cards managers use to decide requests.</li>
+<li><strong>Answer accuracy</strong>: fixing wrong or unclear replies found in testing, including payslip and policy questions.</li>
+<li><strong>Security and load testing</strong> of the platform, and fixing what the tests found.</li>
+</ul>
+
+<h2>What the team built</h2>
 <h3>An agent that acts with the user's permissions, not more</h3>
 <ul>
 <li>A <strong>LangGraph agent with 75 role-scoped tools</strong> that call the same FastAPI services as the UI. Tools are filtered by the signed-in user's role before the model sees them, so an employee's assistant can't reach what only HR can.</li>
@@ -160,10 +168,10 @@ CASES = [
     {
         "slug": "hrms-ai", "name": "AI layer for an HR platform", "short": "HR platform AI layer", "kind": "Client work",
         "badge": ("prod", "In production"),
-        "one": "Built the AI layer of an AI-native HRMS, so employees ask questions and take actions in plain language instead of clicking through forms and reading policy PDFs.",
+        "one": "Co-built the AI assistant of an AI-native HRMS, so employees ask questions and take actions in plain language instead of clicking through forms and reading policy PDFs.",
         "metric": ("75 tools", "role-scoped, across OpenAI, Claude and Gemini, with the user's OK on every write"),
         "tags": ["LangGraph", "RAG", "FastAPI", "PostgreSQL", "Next.js", "AWS"],
-        "meta": [("Role", "Forward Deployed AI Engineer"), ("Context", "Client of Bespoke Technology"), ("Stack", "LangGraph · FastAPI · Next.js · AWS"), ("Status", "In production")],
+        "meta": [("Role", "Forward Deployed AI Engineer, in a small team"), ("Context", "Client of Bespoke Technology"), ("Stack", "LangGraph · FastAPI · Next.js · AWS"), ("Status", "In production")],
         "links": [],
         "note": "Proprietary client codebase, so there's no public repo or demo. Happy to walk through the architecture in an interview.",
         "diagram": "hrms",
